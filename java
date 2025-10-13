@@ -29,3 +29,17 @@ if(yas !=undefined )
 
 }
 yas='';
+
+
+#problem
+
+let ogrAdi ="Fatmanur"
+let soyAdi = "Kılıçkaya"
+let ogrDogumTarihi ="2015"
+let not1=70, not2=70, not3=80
+let ortalama= (not1+not2+not3)/3
+let basarilimi= ortalama>50 
+let suankiyil=new Date().getFullYear()
+
+let ogrYas=suankiyil-ogrDogumTarihi
+console.log(ogrYas)
