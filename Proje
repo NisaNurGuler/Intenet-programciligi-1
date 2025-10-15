@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="auto">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
+    <meta name="generator" content="Astro v5.13.2">
+    <title>Hızlı Yemekler</title>
+    <link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/album/">
+    <script src="/docs/5.3/assets/js/color-modes.js"></script>
+    <link href="/docs/5.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB">
+    <link rel="apple-touch-icon" href="/docs/5.3/assets/img/favicons/apple-touch-icon.png" sizes="180x180">
+    <link rel="icon" href="/docs/5.3/assets/img/favicons/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="/docs/5.3/assets/img/favicons/favicon-16x16.png" sizes="16x16" type="image/png">
+    <link rel="manifest" href="/docs/5.3/assets/img/favicons/manifest.json">
+    <link rel="mask-icon" href="/docs/5.3/assets/img/favicons/safari-pinned-tab.svg" color="#712cf9">
+    <link rel="icon" href="/docs/5.3/assets/img/favicons/favicon.ico">
+    <meta name="theme-color" content="#712cf9">
+    <style>
+        .bd-placeholder-img {
+            font-size: 1.125rem;
+            text-anchor: middle;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            user-select: none
+        }
+
+        @media (min-width: 768px) {
+            .bd-placeholder-img-lg {
+                font-size: 3.5rem
+            }
+        }
+
+        .b-example-divider {
+            width: 100%;
+            height: 3rem;
+            background-color: #0000001a;
+            border: solid rgba(0, 0, 0, .15);
+            border-width: 1px 0;
+            box-shadow: inset 0 .5em 1.5em #0000001a, inset 0 .125em .5em #00000026
+        }
+
+        .b-example-vr {
+            flex-shrink: 0;
+            width: 1.5rem;
+            height: 100vh
+        }
+
+        .bi {
+            vertical-align: -.125em;
+            fill: currentColor
+        }
+
+        .nav-scroller {
+            position: relative;
+            z-index: 2;
+            height: 2.75rem;
+            overflow-y: hidden
+        }
+
+        .nav-scroller .nav {
+            display: flex;
+            flex-wrap: nowrap;
+            padding-bottom: 1rem;
+            margin-top: -1px;
+            overflow-x: auto;
+            text-align: center;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch
+        }
+
+        .btn-bd-primary {
+            --bd-violet-bg: #712cf9;
+            --bd-violet-rgb: 112.520718, 44.062154, 249.437846;
+            --bs-btn-font-weight: 600;
+            --bs-btn-color: var(--bs-white);
+            --bs-btn-bg: var(--bd-violet-bg);
+            --bs-btn-border-color: var(--bd-violet-bg);
+            --bs-btn-hover-color: var(--bs-white);
+            --bs-btn-hover-bg: #6528e0;
+            --bs-btn-hover-border-color: #6528e0;
+            --bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
+            --bs-btn-active-color: var(--bs-btn-hover-color);
+            --bs-btn-active-bg: #5a23c8;
+            --bs-btn-active-border-color: #5a23c8
+        }
+
+        .bd-mode-toggle {
+            z-index: 1500
+        }
+
+        .bd-mode-toggle .bi {
+            width: 1em;
+            height: 1em
+        }
+
+        .bd-mode-toggle .dropdown-menu .active .bi {
+            display: block !important
+        }
+    </style>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body> <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+        <symbol id="check2" viewBox="0 0 16 16">
+            <path
+                d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z">
+            </path>
+        </symbol>
+        <symbol id="circle-half" viewBox="0 0 16 16">
+            <path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"></path>
+        </symbol>
+        <symbol id="moon-stars-fill" viewBox="0 0 16 16">
+            <path
+                d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z">
+            </path>
+            <path
+                d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z">
+            </path>
+        </symbol>
+        <symbol id="sun-fill" viewBox="0 0 16 16">
+            <path
+                d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z">
+            </path>
+        </symbol>
+    </svg>
+    <div class="dropdown position-fixed bottom-0 end-0 mb-3 me-3 bd-mode-toggle"> <button
+            class="btn btn-bd-primary py-2 dropdown-toggle d-flex align-items-center" id="bd-theme" type="button"
+            aria-expanded="false" data-bs-toggle="dropdown" aria-label="Toggle theme (auto)"> <svg
+                class="bi my-1 theme-icon-active" aria-hidden="true">
+                <use href="#circle-half"></use>
+            </svg> <span class="visually-hidden" id="bd-theme-text">Toggle theme</span> </button>
+        <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="bd-theme-text">
+            <li> <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light"
+                    aria-pressed="false"> <svg class="bi me-2 opacity-50" aria-hidden="true">
+                        <use href="#sun-fill"></use>
+                    </svg>
+                    Light
+                    <svg class="bi ms-auto d-none" aria-hidden="true">
+                        <use href="#check2"></use>
+                    </svg> </button> </li>
+            <li> <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark"
+                    aria-pressed="false"> <svg class="bi me-2 opacity-50" aria-hidden="true">
+                        <use href="#moon-stars-fill"></use>
+                    </svg>
+                    Dark
+                    <svg class="bi ms-auto d-none" aria-hidden="true">
+                        <use href="#check2"></use>
+                    </svg> </button> </li>
+            <li> <button type="button" class="dropdown-item d-flex align-items-center active" data-bs-theme-value="auto"
+                    aria-pressed="true"> <svg class="bi me-2 opacity-50" aria-hidden="true">
+                        <use href="#circle-half"></use>
+                    </svg>
+                    Auto
+                    <svg class="bi ms-auto d-none" aria-hidden="true">
+                        <use href="#check2"></use>
+                    </svg> </button> </li>
+        </ul>
+    </div>
+    <header data-bs-theme="dark">
+        <div class="collapse text-bg-dark" id="navbarHeader">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-8 col-md-7 py-4">
+                        <h4>About</h4>
+                        <p class="text-body-secondary">Add some information about the album below, the author, or any
+                            other background context. Make it a few sentences long so folks can pick up some informative
+                            tidbits. Then, link them off to some social networking sites or contact information.</p>
+                    </div>
+                    <div class="col-sm-4 offset-md-1 py-4">
+                        <h4>Contact</h4>
+                        <ul class="list-unstyled">
+                            <li><a href="#" class="text-white">Follow on X</a></li>
+                            <li><a href="#" class="text-white">Like on Facebook</a></li>
+                            <li><a href="#" class="text-white">Email me</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="navbar navbar-dark bg-dark shadow-sm">
+            <div class="container"> <a href="#" class="navbar-brand d-flex align-items-center"> <svg
+                        xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor"
+                        stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true" class="me-2"
+                        viewBox="0 0 24 24">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z">
+                        </path>
+                        <circle cx="12" cy="13" r="4"></circle>
+                    </svg> <strong>Album</strong> </a> <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#navbarHeader" aria-controls="navbarHeader"
+                    aria-expanded="false" aria-label="Toggle navigation"> <span class="navbar-toggler-icon"></span>
+                </button> </div>
+        </div>
+    </header>
+    <main>
+        <section class="py-5 text-center container">
+            <div class="row py-lg-5">
+                <div class="col-lg-6 col-md-8 mx-auto">
+                    <h1 class="fw-light">Hızlı Yemekler</h1>
+                    <p class="lead text-body-secondary">Bu sayfada pratik ve hızlı bir şekilde yapacağınız yemekleri bulabilirsiniz.</p>
+                    <p> <a href="#" class="btn btn-primary my-2"> Kayıt olun</a> 
+                           
+                        <a href="#" class="btn btn-primary my-2"> Giriş yapın</a> 
+                           
+                </div>
+            </div>
+        </section>
+        <div class="album py-5 bg-body-tertiary">
+             <div class="container">
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+                    <div class="col">
+                         <div class="card shadow-sm">
+         
+                 <img src="data:image/jpeg;base64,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" class="card-img-top" alt="Hamburger" height="225" style="width:100%; object-fit: cover;">
+
+                 <div class="card-body">
+                 <p class="card-text">Ev yapımı gurme hamburger nasıl yapılır?</p>
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="btn-group">
+                    <button type="button" class="btn btn-sm btn-outline-secondary">View</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary">Edit</button>
+                </div>
+                 <small class="text-body-secondary">9 mins</small>
+                 </div>
+                 </div>
+             </div>
+             </div>
+            </div>
+         </div>
+        </div>
+
+                            <div class="card-body">
+                                <p class="card-text">Ev yapımı gurme hamburger nasıl yapılır?</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="btn-group"> <button type="button"
+                                            class="btn btn-sm btn-outline-secondary">View</button> <button type="button"
+                                            class="btn btn-sm btn-outline-secondary">Edit</button> </div> <small
+                                        class="text-body-secondary">9 mins</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card shadow-sm"> <svg aria-label="Placeholder: Thumbnail"
+                                class="bd-placeholder-img card-img-top" height="225"
+                                preserveAspectRatio="xMidYMid slice" role="img" width="100%"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <title>Placeholder</title>
+                                <rect width="100%" height="100%" fill="#55595c"></rect><text x="50%" y="50%"
+                                    fill="#eceeef" dy=".3em">Tost tarifi</text>
+                                        
+                            </svg>
+                            <div class="card-body">
+                                <p class="card-text">5 dakikada hazırlanabilen hızlı tostlar!</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="btn-group"> <button type="button"
+                                            class="btn btn-sm btn-outline-secondary">View</button> <button type="button"
+                                            class="btn btn-sm btn-outline-secondary">Edit</button> </div> <small
+                                        class="text-body-secondary">9 mins</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card shadow-sm"> <svg aria-label="Placeholder: Thumbnail"
+                                class="bd-placeholder-img card-img-top" height="225"
+                                preserveAspectRatio="xMidYMid slice" role="img" width="100%"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <title>Placeholder</title>
+                                <rect width="100%" height="100%" fill="#55595c"></rect><text x="50%" y="50%"
+                                    fill="#eceeef" dy=".3em">Thumbnail</text>
+                            </svg>
+                            <div class="card-body">
+                                <p class="card-text">This is a wider card with supporting text below as a natural
+                                    lead-in to additional content. This content is a little bit longer.</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="btn-group"> <button type="button"
+                                            class="btn btn-sm btn-outline-secondary">View</button> <button type="button"
+                                            class="btn btn-sm btn-outline-secondary">Edit</button> </div> <small
+                                        class="text-body-secondary">9 mins</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card shadow-sm"> <svg aria-label="Placeholder: Thumbnail"
+                                class="bd-placeholder-img card-img-top" height="225"
+                                preserveAspectRatio="xMidYMid slice" role="img" width="100%"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <title>Placeholder</title>
+                                <rect width="100%" height="100%" fill="#55595c"></rect><text x="50%" y="50%"
+                                    fill="#eceeef" dy=".3em">Thumbnail</text>
+                            </svg>
+                            <div class="card-body">
+                                <p class="card-text">This is a wider card with supporting text below as a natural
+                                    lead-in to additional content. This content is a little bit longer.</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="btn-group"> <button type="button"
+                                            class="btn btn-sm btn-outline-secondary">View</button> <button type="button"
+                                            class="btn btn-sm btn-outline-secondary">Edit</button> </div> <small
+                                        class="text-body-secondary">9 mins</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card shadow-sm"> <svg aria-label="Placeholder: Thumbnail"
+                                class="bd-placeholder-img card-img-top" height="225"
+                                preserveAspectRatio="xMidYMid slice" role="img" width="100%"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <title>Placeholder</title>
+                                <rect width="100%" height="100%" fill="#55595c"></rect><text x="50%" y="50%"
+                                    fill="#eceeef" dy=".3em">Thumbnail</text>
+                            </svg>
+                            <div class="card-body">
+                                <p class="card-text">This is a wider card with supporting text below as a natural
+                                    lead-in to additional content. This content is a little bit longer.</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="btn-group"> <button type="button"
+                                            class="btn btn-sm btn-outline-secondary">View</button> <button type="button"
+                                            class="btn btn-sm btn-outline-secondary">Edit</button> </div> <small
+                                        class="text-body-secondary">9 mins</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card shadow-sm"> <svg aria-label="Placeholder: Thumbnail"
+                                class="bd-placeholder-img card-img-top" height="225"
+                                preserveAspectRatio="xMidYMid slice" role="img" width="100%"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <title>Placeholder</title>
+                                <rect width="100%" height="100%" fill="#55595c"></rect><text x="50%" y="50%"
+                                    fill="#eceeef" dy=".3em">Thumbnail</text>
+                            </svg>
+                            <div class="card-body">
+                                <p class="card-text">This is a wider card with supporting text below as a natural
+                                    lead-in to additional content. This content is a little bit longer.</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="btn-group"> <button type="button"
+                                            class="btn btn-sm btn-outline-secondary">View</button> <button type="button"
+                                            class="btn btn-sm btn-outline-secondary">Edit</button> </div> <small
+                                        class="text-body-secondary">9 mins</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card shadow-sm"> <svg aria-label="Placeholder: Thumbnail"
+                                class="bd-placeholder-img card-img-top" height="225"
+                                preserveAspectRatio="xMidYMid slice" role="img" width="100%"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <title>Placeholder</title>
+                                <rect width="100%" height="100%" fill="#55595c"></rect><text x="50%" y="50%"
+                                    fill="#eceeef" dy=".3em">Thumbnail</text>
+                            </svg>
+                            <div class="card-body">
+                                <p class="card-text">This is a wider card with supporting text below as a natural
+                                    lead-in to additional content. This content is a little bit longer.</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="btn-group"> <button type="button"
+                                            class="btn btn-sm btn-outline-secondary">View</button> <button type="button"
+                                            class="btn btn-sm btn-outline-secondary">Edit</button> </div> <small
+                                        class="text-body-secondary">9 mins</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card shadow-sm"> <svg aria-label="Placeholder: Thumbnail"
+                                class="bd-placeholder-img card-img-top" height="225"
+                                preserveAspectRatio="xMidYMid slice" role="img" width="100%"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <title>Placeholder</title>
+                                <rect width="100%" height="100%" fill="#55595c"></rect><text x="50%" y="50%"
+                                    fill="#eceeef" dy=".3em">Thumbnail</text>
+                            </svg>
+                            <div class="card-body">
+                                <p class="card-text">This is a wider card with supporting text below as a natural
+                                    lead-in to additional content. This content is a little bit longer.</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="btn-group"> <button type="button"
+                                            class="btn btn-sm btn-outline-secondary">View</button> <button type="button"
+                                            class="btn btn-sm btn-outline-secondary">Edit</button> </div> <small
+                                        class="text-body-secondary">9 mins</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card shadow-sm"> <svg aria-label="Placeholder: Thumbnail"
+                                class="bd-placeholder-img card-img-top" height="225"
+                                preserveAspectRatio="xMidYMid slice" role="img" width="100%"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <title>Placeholder</title>
+                                <rect width="100%" height="100%" fill="#55595c"></rect><text x="50%" y="50%"
+                                    fill="#eceeef" dy=".3em">Thumbnail</text>
+                            </svg>
+                            <div class="card-body">
+                                <p class="card-text">This is a wider card with supporting text below as a natural
+                                    lead-in to additional content. This content is a little bit longer.</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="btn-group"> <button type="button"
+                                            class="btn btn-sm btn-outline-secondary">View</button> <button type="button"
+                                            class="btn btn-sm btn-outline-secondary">Edit</button> </div> <small
+                                        class="text-body-secondary">9 mins</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="text-body-secondary py-5">
+        <div class="container">
+            <p class="float-end mb-1"> <a href="#">Back to top</a> </p>
+            <p class="mb-1">Album example is &copy; Bootstrap, but please download and customize it for yourself!</p>
+            <p class="mb-0">New to Bootstrap? <a href="/">Visit the homepage</a> or read our <a
+                    href="/docs/5.3/getting-started/introduction">getting started guide</a>.</p>
+        </div>
+    </footer>
+    <script src="/docs/5.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        class="astro-vvvwv3sm"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+</body>
+
+</html>
